@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RIT Internal Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+
+    <div class="top-row">
+        <button class="icon-btn" onclick="location.href='index.html'">Home</button>
+        <button class="icon-btn" onclick="toggleDark()">Dark</button>
+    </div>
+
+    <h2>RIT INTERNAL CALCULATOR</h2>
+    <div class="subtitle">CAT 1 (50) · CAT 2 (25) · CAT 3 (50) · Assignment (50)</div>
+
+    <label>CAT 1 (50)</label>
+    <input type="number" id="cat1">
+
+    <label>CAT 2 (25)</label>
+    <input type="number" id="cat2">
+
+    <label>CAT 3 (50)</label>
+    <input type="number" id="cat3">
+
+    <label>Assignment (50)</label>
+    <input type="number" id="assign">
+
+    <button class="primary-btn" onclick="calcInternal()">Calculate</button>
+
+    <div id="output" class="output" style="display:none;">
+        <div class="output-row">
+            <span>Total (175)</span>
+            <span class="value" id="totalRaw">0</span>
+        </div>
+
+        <div class="output-row">
+            <span>Internal (40)</span>
+            <span class="value" id="internal40">0</span>
+        </div>
+
+        <div class="output-row">
+            <span>Theory Needed (100)</span>
+            <span class="value" id="theoryNeed">0</span>
+        </div>
+
+        <div style="margin-top:8px;text-align:center;font-size:13px;font-weight:600;">
+            DO THE WORK RESULTS FOLLOW
+        </div>
+    </div>
+
+    <div class="footer">
+        From <span>LIGHT YAGAMI</span> – RIT
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+function calcInternal() {
+    const c1 = Number(document.getElementById("cat1").value);
+    const c2 = Number(document.getElementById("cat2").value);
+    const c3 = Number(document.getElementById("cat3").value);
+    const as = Number(document.getElementById("assign").value);
+
+    const out = document.getElementById("output");
+    const totalEl = document.getElementById("totalRaw");
+    const internalEl = document.getElementById("internal40");
+    const theoryEl = document.getElementById("theoryNeed");
+
+    // Validation
+    if ([c1, c2, c3, as].some(v => isNaN(v))) {
+        out.style.display = "block";
+        totalEl.textContent = "-";
+        internalEl.textContent = "-";
+        theoryEl.textContent = "-";
+        return;
+    }
+
+    // Clamp values to max allowed
+    const A = Math.min(Math.max(c1, 0), 50);
+    const B = Math.min(Math.max(c2, 0), 25);
+    const C = Math.min(Math.max(c3, 0), 50);
+    const D = Math.min(Math.max(as, 0), 50);
+
+    // Total out of 175
+    const total = A + B + C + D;
+
+    // Internal out of 40
+    const internal = (total / 175) * 40;
+
+    // Theory required:
+    // Formula = max(45, (50 - internal)/0.6)
+    let theoryCalc = (50 - internal) / 0.6;
+    if (theoryCalc < 0) theoryCalc = 0;
+
+    let theoryNeeded = Math.max(45, theoryCalc);
+
+    // Clamp to 100 (cannot need >100)
+    theoryNeeded = Math.min(theoryNeeded, 100);
+
+    // Display
+    out.style.display = "block";
+    totalEl.textContent = total.toFixed(1);
+    internalEl.textContent = internal.toFixed(2);
+    theoryEl.textContent = theoryNeeded.toFixed(2);
+}
+</script>
+
+</body>
+</html>
